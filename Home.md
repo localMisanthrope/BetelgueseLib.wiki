@@ -11,6 +11,11 @@ It would be wise of you to look into these helpful guides and informationals pri
 ***
 Betelguese keeps its implementations relatively simple for users to understand and utilize. However, there are some concepts of note you should watch out for prior to putting this to use.
 
+### The tModLoader API
+***
+It would be expected that users of Betelguese be aware of the tModLoader API and how it relates to the library, as well as the general development process of mods.
+
+
 ### The ECS Design Pattern
 ***
 The regular tModLoader API works upon an Object-Oriented Programming (OOP) style of architecture where classes are inherited from to create new "types" of entity. While this works for simpler mods, more complex entities that require modularity and varied implementation do not fare well with this system.  
@@ -52,6 +57,22 @@ In order for your project to use Betelguese;
 ```
 > 2.1. Alternatively, you can download the source from this repository and build it, which should automatically copy the output to your `/references` folder.
 3. In your `build.txt`, include the line ``modReferences = BetelgueseLib``.
+
+# TEMPLATES AND PREFABS
+In Betelguese, we deal with two main concepts, "Templates" and "Prefabs".
+
+### Templates
+***
+Similar to how every entity has a designated "template instance", we need template instances for the entities we want to spawn as well.  
+Templates are instantiated through a designated JSON file, with its path specified in the class of the ModType we're creating.  
+
+### PREFABS
+***
+Prefabs, or "Prefabricated assets", are presets we can create to tell Betelguese what template, components, and tags we want on the entity we're going to spawn.  
+Prefabs are also instantiated through JSON files, their paths specified in the same location for Betelguese to auto-load.  
+
+Once Prefabs are read, they are registered in the `PrefabRegistry` for future use. You can also manually register Prefabs this way in code.  
+> Future potential for user-created Prefabs to be saved as individual files!
 
 # COMPONENTS
 
